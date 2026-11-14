@@ -518,6 +518,21 @@ export const recommendations = [
     badge: 'Computer Vision Faculty',
     badgeAr: 'أستاذة الرؤية الحاسوبية',
   },
+  {
+    name: 'Dr. Hana Alghamdi',
+    nameAr: 'د. هناء الغامدي',
+    position: 'Assistant Professor, CS & AI Department',
+    positionAr: 'أستاذ مساعد بقسم علوم الحاسب والذكاء الاصطناعي',
+    university: 'Umm Al-Qura University',
+    universityAr: 'جامعة أم القرى',
+    summary:
+      'Across several undergraduate courses including Natural Language Processing, Operating Systems Foundations, and Information Theory, she demonstrated strong academic ability, consistency, and a clear capacity to understand both theoretical and technical concepts. Yara was a committed and responsible student who approached challenging tasks in a structured manner.',
+    summaryAr:
+      'خلال عدة مقررات دراسية شملت معالجة اللغات الطبيعية، وأسس نظم التشغيل، ونظرية المعلومات، أظهرت يارا قدرة أكاديمية متميزة واستيعاباً عميقاً للمفاهيم النظرية والتقنية. وكانت طالبة ملتزمة ومسؤولة تتعامل مع المهام الصعبة بأسلوب منظم وفعال.',
+    pdfUrl: '/documents/Recommendation_Dr_Hana_Alghamdi.pdf',
+    badge: 'NLP & Systems Faculty',
+    badgeAr: 'أستاذة معالجة اللغات ونظم التشغيل',
+  },
 ];
 
 export const contactItems = [
