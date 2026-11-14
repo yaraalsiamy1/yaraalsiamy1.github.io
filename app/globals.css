@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Custom palette tuned for Yara's portfolio */
+    /* Original palette tuned for Yara's portfolio */
     --background: 120 20% 99%; /* #FCFCFB */
     --foreground: 220 25% 12%; /* #111827 */
     --card: 0 0% 100%; /* #FFFFFF */
@@ -36,6 +36,99 @@
   }
 }
 
+/* ==========================================================================
+   Official Thmanyah Custom Font Family Definitions (invitation/public/fonts)
+   ========================================================================== */
+/* 1. خط ثمانية للعناوين (thmanyah Serif Display) */
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  src: url('/fonts/thmanyahserifdisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  src: url('/fonts/thmanyahserifdisplay-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  src: url('/fonts/thmanyahserifdisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  src: url('/fonts/thmanyahserifdisplay-Black.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. خط ثمانية للنصوص (thmanyah Serif Text) */
+@font-face {
+  font-family: 'Thmanyah Serif Text';
+  src: url('/fonts/thmanyahseriftext-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Serif Text';
+  src: url('/fonts/thmanyahseriftext-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Serif Text';
+  src: url('/fonts/thmanyahseriftext-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Serif Text';
+  src: url('/fonts/thmanyahseriftext-Black.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 3. خط ثمانية الرقمي (thmanyah Sans) */
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Black.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -43,9 +136,46 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    overflow-x: hidden;
   }
+
+  /* Thmanyah Serif Display for Headings */
+  html[lang='ar'] h1,
+  html[lang='ar'] h2,
+  html[lang='ar'] h3,
+  html[lang='ar'] h4,
+  html[lang='ar'] h5,
+  html[lang='ar'] h6,
+  html[lang='ar'] .heading-xl,
+  html[lang='ar'] .heading-lg,
+  html[lang='ar'] .heading-md {
+    font-family: 'Thmanyah Serif Display', 'Thmanyah Serif Text', serif !important;
+    font-feature-settings: normal !important;
+    font-variation-settings: normal !important;
+  }
+
+  /* Thmanyah Serif Text & Thmanyah Sans for Body and UI Elements */
+  html[lang='ar'],
+  html[lang='ar'] body,
+  html[lang='ar'] p,
+  html[lang='ar'] span,
+  html[lang='ar'] div,
+  html[lang='ar'] a,
+  html[lang='ar'] button,
+  html[lang='ar'] input,
+  html[lang='ar'] textarea,
+  html[lang='ar'] label,
+  html[lang='ar'] li {
+    font-family: 'Thmanyah Serif Text', 'Thmanyah Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-feature-settings: normal !important;
+    font-variation-settings: normal !important;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+    width: 100%;
+    min-width: 0;
     font-feature-settings: 'cv11', 'ss01';
     font-variation-settings: 'opsz' 32;
     background-image: radial-gradient(
@@ -61,27 +191,28 @@
   }
 }
 
+
 @layer components {
   .container-portfolio {
-    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8;
   }
   .section-pad {
-    @apply py-24 md:py-32;
+    @apply py-14 sm:py-20 md:py-28 lg:py-32;
   }
   .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.18em] text-accent;
+    @apply text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-accent;
   }
   .heading-xl {
-    @apply text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl;
+    @apply text-3xl font-extrabold tracking-tight sm:text-5xl md:text-6xl;
   }
   .heading-lg {
-    @apply text-3xl font-semibold tracking-tight sm:text-4xl;
+    @apply text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl;
   }
   .heading-md {
-    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+    @apply text-xl font-bold tracking-tight sm:text-2xl md:text-3xl;
   }
   .text-body {
-    @apply text-base leading-[1.75] text-muted-foreground;
+    @apply text-sm sm:text-base leading-[1.7] text-muted-foreground;
   }
   .card-soft {
     @apply rounded-2xl border border-border bg-card;
@@ -112,3 +243,5 @@
     mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent);
   }
 }
+
+

@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { LanguageProvider } from '@/lib/language-context';
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -9,16 +10,25 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700'],
 });
 
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic'],
+  display: 'swap',
+  variable: '--font-arabic',
+  weight: ['300', '400', '500', '600', '700'],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://yara-alsiamy.dev'),
   title: {
-    default: 'Yara Ismail Alsiamy — Artificial Intelligence Graduate',
+    default: 'Yara Ismail Alsiamy — Artificial Intelligence Graduate & ML Engineer',
     template: '%s — Yara Ismail Alsiamy',
   },
   description:
     'Yara Ismail Alsiamy is an Artificial Intelligence graduate and Machine Learning engineer building intelligent systems that solve real-world problems across computer vision, NLP, and generative AI.',
   keywords: [
     'Yara Ismail Alsiamy',
+    'يارا إسماعيل السيامي',
+
     'Artificial Intelligence',
     'Machine Learning Engineer',
     'Computer Vision',
@@ -57,8 +67,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={jakarta.variable}>
-      <body className="font-sans">{children}</body>
+    <html lang="en" className={`${jakarta.variable} ${plexArabic.variable}`}>
+      <body className="font-sans">
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }
+

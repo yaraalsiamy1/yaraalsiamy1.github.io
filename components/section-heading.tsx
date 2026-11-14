@@ -14,9 +14,10 @@ export function SectionHeading({
   description,
   align = 'left',
 }: SectionHeadingProps) {
-  const alignment = align === 'center' ? 'items-center text-center' : 'items-start text-left';
+  const alignment = align === 'center' ? 'items-center text-center' : 'items-start rtl:text-right ltr:text-left';
   return (
     <FadeIn className={`flex flex-col ${alignment} gap-4`}>
+
       <span className="eyebrow">{eyebrow}</span>
       <h2 className="heading-lg text-balance text-foreground">{title}</h2>
       {description ? (

@@ -1,139 +1,116 @@
 'use client';
 
-import { useState } from 'react';
-import { Send } from 'lucide-react';
+import { Download, ExternalLink, Github, Linkedin, Mail, MapPin, Sparkles } from 'lucide-react';
 import { Section, SectionHeading } from '@/components/section-heading';
+import { useLanguage } from '@/lib/language-context';
 import { FadeIn } from '@/components/motion/fade';
-import { contactItems, profile } from '@/lib/data';
+import { profile } from '@/lib/data';
 
 export function Contact() {
-  const [sent, setSent] = useState(false);
-
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const subject = encodeURIComponent(`Portfolio enquiry from ${data.get('name') || 'someone'}`);
-    const body = encodeURIComponent(String(data.get('message') || ''));
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setSent(true);
-  };
+  const { t } = useLanguage();
 
   return (
     <Section id="contact">
-      <div className="grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <SectionHeading
-            eyebrow="Contact"
-            title="Let's build something intelligent."
-            description="Whether you're a committee, a recruiter, or a researcher — I'd be glad to talk. Reach out through any channel below."
-          />
+      <SectionHeading
+        eyebrow={t('Get In Touch', 'تواصل')}
+        title={t("Let's connect.", 'يسعدني التواصل معك.')}
+        description={t(
+          "I'm always happy to connect about Artificial Intelligence, research, innovation, or exciting opportunities.",
+          'يسعدني دائماً التواصل لبحث آفاق الذكاء الاصطناعي، الأبحاث، الابتكار، والفرص المهنية الواعدة.',
+        )}
+      />
 
-          <FadeIn delay={0.1} className="mt-8">
-            <ul className="flex flex-col gap-3">
-              {contactItems.map(({ label, value, icon: Icon, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target={href.startsWith('http') ? '_blank' : undefined}
-                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="group flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent"
-                  >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary text-accent">
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
-                    </span>
-                    <div className="flex flex-col">
-                      <span className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
-                        {label}
-                      </span>
-                      <span className="text-sm font-medium text-foreground">{value}</span>
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </FadeIn>
-        </div>
+      <FadeIn delay={0.08} className="mt-12 max-w-4xl mx-auto">
+        <div className="card-soft rounded-2xl p-7 sm:p-10 border border-border/80 shadow-xs bg-card flex flex-col gap-8">
 
-        <div className="lg:col-span-7">
-          <FadeIn delay={0.12}>
-            <form
-              onSubmit={onSubmit}
-              className="card-soft flex flex-col gap-5 rounded-2xl p-6 sm:p-8"
+
+          {/* Contact Details Grid */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Email */}
+            <a
+              href={`mailto:${profile.email}`}
+              className="flex flex-col justify-between rounded-xl border border-border/70 bg-card p-4 transition-all duration-300 hover:border-accent hover:-translate-y-0.5 shadow-2xs"
             >
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="text-sm font-medium text-foreground">
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    placeholder="Your name"
-                    className="rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-accent"
-                  />
+              <div className="flex items-center gap-3 mb-2">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary text-accent">
+                  <Mail className="h-4 w-4" />
+                </span>
+                <span className="text-xs font-bold text-foreground">Email</span>
+              </div>
+              <span className="text-xs text-muted-foreground truncate">{profile.email}</span>
+            </a>
+
+            {/* LinkedIn */}
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col justify-between rounded-xl border border-border/70 bg-card p-4 transition-all duration-300 hover:border-accent hover:-translate-y-0.5 shadow-2xs"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary text-accent">
+                    <Linkedin className="h-4 w-4" />
+                  </span>
+                  <span className="text-xs font-bold text-foreground">LinkedIn</span>
                 </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="text-sm font-medium text-foreground">
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="you@university.edu"
-                    className="rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-accent"
-                  />
+                <ExternalLink className="h-3.5 w-3.5 text-muted-foreground/60" />
+              </div>
+              <span className="text-xs text-muted-foreground">in/yara-alsiamy</span>
+            </a>
+
+            {/* GitHub */}
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col justify-between rounded-xl border border-border/70 bg-card p-4 transition-all duration-300 hover:border-accent hover:-translate-y-0.5 shadow-2xs"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary text-accent">
+                    <Github className="h-4 w-4" />
+                  </span>
+                  <span className="text-xs font-bold text-foreground">GitHub</span>
                 </div>
+                <ExternalLink className="h-3.5 w-3.5 text-muted-foreground/60" />
               </div>
+              <span className="text-xs text-muted-foreground">github.com/yaraalsiamy1</span>
+            </a>
 
-              <div className="flex flex-col gap-2">
-                <label htmlFor="subject" className="text-sm font-medium text-foreground">
-                  Subject
-                </label>
-                <input
-                  id="subject"
-                  name="subject"
-                  type="text"
-                  placeholder="What is this about?"
-                  className="rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-accent"
-                />
+            {/* Location */}
+            <div className="flex flex-col justify-between rounded-xl border border-border/70 bg-card p-4 shadow-2xs">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary text-accent">
+                  <MapPin className="h-4 w-4" />
+                </span>
+                <span className="text-xs font-bold text-foreground">{t('Location', 'الموقع')}</span>
               </div>
+              <span className="text-xs text-muted-foreground">{t(profile.location, profile.locationAr)}</span>
+            </div>
+          </div>
 
-              <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-sm font-medium text-foreground">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  placeholder="Tell me a little about why you're reaching out."
-                  className="resize-none rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-accent"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-all duration-300 hover:-translate-y-0.5 hover:bg-foreground/90"
-              >
-                <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
-                {sent ? 'Opening your email…' : 'Send message'}
-              </button>
-
-              {sent ? (
-                <p className="text-xs text-muted-foreground">
-                  Your email client should now be open with the message pre-filled.
-                </p>
-              ) : null}
-            </form>
-          </FadeIn>
+          {/* Resume Download CTA */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-6">
+            <div>
+              <p className="text-xs font-bold text-foreground">
+                {t('Need a copy of my Resume?', 'هل ترغب بتحميل السيرة الذاتية الرسمية؟')}
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                {t('Available in PDF format.', 'متوفرة بصيغة PDF عالية الجودة.')}
+              </p>
+            </div>
+            <a
+              href={profile.cvUrl}
+              download
+              className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-accent-foreground transition-all duration-300 hover:bg-accent-hover hover:scale-105 shadow-2xs w-full sm:w-auto justify-center"
+            >
+              <Download className="h-4 w-4" />
+              <span>{t('Download Resume PDF', 'تحميل السيرة الذاتية PDF')}</span>
+            </a>
+          </div>
         </div>
-      </div>
+      </FadeIn>
     </Section>
   );
 }

@@ -1,100 +1,146 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github } from 'lucide-react';
-import { FadeIn } from '@/components/motion/fade';
+import { ExternalLink, Github, Sparkles } from 'lucide-react';
+import { Section, SectionHeading } from '@/components/section-heading';
+import { useLanguage } from '@/lib/language-context';
 import { projects } from '@/lib/data';
+import { FadeIn } from '@/components/motion/fade';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function OtherProjects() {
+  const { t, isRtl } = useLanguage();
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+
+  const categories = [
+    'All',
+    'Computer Vision',
+    'Generative AI',
+    'NLP',
+  ];
+
+  const filteredProjects = projects.filter((project) => {
+    if (selectedCategory === 'All') return true;
+    return project.category === selectedCategory;
+  });
+
   return (
-    <section id="other-projects" className="section-pad">
-      <div className="container-portfolio">
-        <FadeIn className="mb-12 flex flex-col gap-4">
-          <span className="eyebrow">Selected Work</span>
-          <h2 className="heading-lg text-balance text-foreground">
-            Other projects, briefly.
-          </h2>
-          <p className="max-w-2xl text-pretty text-body">
-            A selection of applied ML and CV work — each one a focused study in a different
-            subfield of Artificial Intelligence.
-          </p>
-        </FadeIn>
+    <Section id="projects">
+      <SectionHeading
+        eyebrow={t('Applied Portfolio', 'المشاريع والنماذج التطبيقية')}
+        title={t('Specialized AI Systems & Applications.', 'مشاريع ونماذج تطبيقية في الذكاء الاصطناعي.')}
+        description={t(
+          'Applied computer vision, NLP, and generative AI systems developed throughout my academic and engineering journey.',
+          'أنظمة ونماذج تطبيقية متخصصة في مجالات الرؤية الحاسوبية، معالجة اللغات الطبيعية، والذكاء الاصطناعي التوليدي.',
+        )}
+      />
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {projects.map((project, idx) => (
-            <motion.article
-              key={project.title}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
-              variants={{
-                hidden: { opacity: 0, y: 18 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.55, ease, delay: idx * 0.06 },
-                },
-              }}
-              className="card-soft card-soft-hover group flex flex-col gap-5 rounded-2xl p-6"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-accent">
-                  <Github className="h-5 w-5" strokeWidth={1.75} />
+      {/* Category Filter Badges */}
+      <div className="mt-8 mb-10 flex flex-wrap gap-2">
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setSelectedCategory(cat)}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300 ${
+              selectedCategory === cat
+                ? 'bg-accent text-accent-foreground shadow-xs'
+                : 'border border-border bg-card text-muted-foreground hover:border-accent/60 hover:text-foreground'
+            }`}
+          >
+            {cat === 'All' ? t('All Domains', 'جميع المجالات') : cat}
+          </button>
+        ))}
+      </div>
+
+      {/* Responsive Grid */}
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {filteredProjects.map((project, idx) => (
+          <motion.article
+            key={project.id}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-60px' }}
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.5, ease, delay: idx * 0.05 },
+              },
+            }}
+            className="card-soft card-soft-hover group flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs"
+          >
+            <div>
+              {/* Optional Preview Image Placeholder */}
+              {project.image && (
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-secondary/50 border-b border-border/40">
+                  <img
+                    src={project.image}
+                    alt={t(project.title, project.titleAr)}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                    <span className="rounded-full border border-border/80 bg-card/90 backdrop-blur-md px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-accent shadow-2xs">
+                      {project.category}
+                    </span>
+                    <span className="rounded-full border border-border/80 bg-card/90 backdrop-blur-md px-2.5 py-1 text-[10px] font-semibold text-muted-foreground shadow-2xs">
+                      {t(project.date, project.dateAr)}
+                    </span>
+                  </div>
                 </div>
-                <a
-                  href={project.detailsUrl}
-                  aria-label={`Details for ${project.title}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 group-hover:border-accent group-hover:text-accent"
-                >
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
-                </a>
-              </div>
+              )}
 
-              <div className="flex flex-col gap-3">
-                <h3 className="text-lg font-semibold tracking-tight text-foreground">
-                  {project.title}
+              <div className="p-5">
+                <h3 className="text-base font-bold tracking-tight text-foreground group-hover:text-accent transition-colors">
+                  {t(project.title, project.titleAr)}
                 </h3>
-                <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-                  {project.description}
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground font-normal">
+                  {t(project.description, project.descriptionAr)}
                 </p>
               </div>
+            </div>
 
-              <div className="mt-1 flex flex-wrap gap-2">
+            <div className="p-5 pt-0 flex flex-col gap-4">
+              {/* Technology Tags */}
+              <div className="flex flex-wrap gap-1.5 border-t border-border/40 pt-3">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium text-foreground/70"
+                    className="rounded-md border border-border/60 bg-secondary/40 px-2 py-0.5 text-[10px] font-medium text-foreground/80"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-auto flex items-center gap-4 pt-2">
+              {/* GitHub & Read More Buttons */}
+              <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/40">
                 <a
                   href={project.githubUrl}
-                  target={project.githubUrl.startsWith('http') ? '_blank' : undefined}
-                  rel={project.githubUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground/80 transition-colors hover:text-accent"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:border-accent hover:text-accent transition-colors"
                 >
-                  <Github className="h-4 w-4" strokeWidth={1.75} />
-                  GitHub
+                  <Github className="h-3.5 w-3.5" />
+                  <span>GitHub</span>
                 </a>
-                <span className="h-3 w-px bg-border" />
                 <a
-                  href={project.detailsUrl}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground/80 transition-colors hover:text-accent"
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:text-accent-hover transition-colors"
                 >
-                  Details
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+                  <span>{t('Read More', 'التفاصيل')}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </motion.article>
-          ))}
-        </div>
+            </div>
+          </motion.article>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }
