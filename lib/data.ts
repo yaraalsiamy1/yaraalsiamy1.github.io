@@ -214,7 +214,7 @@ export const awardsData: AwardItem[] = [
     description: 'Awarded 1st Place for developing Warif, an AI- and IoT-powered Digital Twin system for smart greenhouse management, successfully deployed and validated in a real cucumber greenhouse.',
     descriptionAr: 'حصل مشروع وارِف على المركز الأول كأفضل مشروع تخرج في تخصص الذكاء الاصطناعي، وذلك لتطوير نظام توأم رقمي مدعوم بالذكاء الاصطناعي وإنترنت الأشياء، تم تطبيقه والتحقق من فعاليته في محمية خيار حقيقية.',
     icon: Award,
-    images: [`${BASE_PATH}/images/grad_project_1.jpg`, `${BASE_PATH}/images/grad_project_2.png`],
+    images: [`${BASE_PATH}/images/grad_project_1.jpg`],
   },
 
 
