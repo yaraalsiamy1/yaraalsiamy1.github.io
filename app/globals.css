@@ -1,3 +1,8 @@
+:root {
+  --font-jakarta: 'Plus Jakarta Sans';
+  --font-arabic: 'IBM Plex Sans Arabic';
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
