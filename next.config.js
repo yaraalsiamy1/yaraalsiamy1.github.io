@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
-// When GITHUB_PAGES=true (set by the GitHub Actions workflow), the site is
-// built as a static export under the repo sub-path. Otherwise (Railway etc.)
-// it builds exactly as before.
-const isGithubPages = process.env.GITHUB_PAGES === 'true';
+// Static export (outputs to /out). Used by both GitHub Pages and Railway.
+// NEXT_PUBLIC_BASE_PATH is set only by the GitHub Pages workflow (/port_yara).
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const nextConfig = {
+  output: 'export',
+  trailingSlash: true,
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -13,12 +13,7 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: { unoptimized: true },
-  ...(isGithubPages && {
-    output: 'export',
-    trailingSlash: true,
-    basePath,
-    assetPrefix: basePath || undefined,
-  }),
+  ...(basePath && { basePath, assetPrefix: basePath }),
 };
 
 module.exports = nextConfig;
