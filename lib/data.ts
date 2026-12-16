@@ -1,3 +1,5 @@
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 import {
   Award,
   Briefcase,
@@ -43,7 +45,7 @@ export const profile = {
   locationAr: 'مكة المكرمة، المملكة العربية السعودية',
   linkedin: 'https://www.linkedin.com/in/yara-alsiamy',
   github: 'https://github.com/yaraalsiamy1',
-  cvUrl: '/documents/Yara_Alsiamy_CV.pdf',
+  cvUrl: `${BASE_PATH}/documents/Yara_Alsiamy_CV.pdf`,
 };
 
 export const stats = [
@@ -212,7 +214,7 @@ export const awardsData: AwardItem[] = [
     description: 'Awarded 1st Place for developing Warif, an AI- and IoT-powered Digital Twin system for smart greenhouse management, successfully deployed and validated in a real cucumber greenhouse.',
     descriptionAr: 'حصل مشروع وارِف على المركز الأول كأفضل مشروع تخرج في تخصص الذكاء الاصطناعي، وذلك لتطوير نظام توأم رقمي مدعوم بالذكاء الاصطناعي وإنترنت الأشياء، تم تطبيقه والتحقق من فعاليته في محمية خيار حقيقية.',
     icon: Award,
-    images: ['/images/grad_project_1.jpg', '/images/grad_project_2.png'],
+    images: [`${BASE_PATH}/images/grad_project_1.jpg`, `${BASE_PATH}/images/grad_project_2.png`],
   },
 
 
@@ -225,7 +227,7 @@ export const awardsData: AwardItem[] = [
     description: 'Awarded 1st Place in the Health & Security Hackathon for Hajj, organized by the General Department of Medical Services at the Ministry of Interior, for developing an AI-driven infrastructure that supports the health and safety of pilgrims and security personnel during Hajj. Honored by His Royal Highness Prince Abdulaziz bin Saud bin Naif Al Saud, Minister of Interior.',
     descriptionAr: 'حصلت على المركز الأول في هاكاثون الصحة والأمن في الحج، الذي نظمته الإدارة العامة للخدمات الطبية بوزارة الداخلية، لتصميم بنية تحتية تسهم في تعزيز صحة وسلامة ضيوف الرحمن ورجال الأمن باستخدام تقنيات الذكاء الاصطناعي. وتشرفت بالتكريم من صاحب السمو الملكي الأمير عبدالعزيز بن سعود بن نايف آل سعود، وزير الداخلية.',
     icon: Award,
-    images: ['/images/hajj_hackathon_1.jpg', '/images/hajj_hackathon_2.jpg'],
+    images: [`${BASE_PATH}/images/hajj_hackathon_1.jpg`, `${BASE_PATH}/images/hajj_hackathon_2.jpg`],
   },
 ];
 
@@ -350,7 +352,7 @@ export const featuredProject = {
   deploymentAr:
     'تم التطبيق والتحقق الميداني بنجاح في مزرعة خيار حقيقية باستخدام حساسات إنترنت الأشياء، مضخات الري، وأجهزة التحكم بالمناخ المربوطة عبر منصة Tuya Developer، وحقق محرك الذكاء الاصطناعي توصيات وأوامر تشغيلية ناجحة.',
   gallery: [
-    { src: '/images/warif_dashboard.jpg', alt: 'Warif AI Digital Twin Dashboard System' },
+    { src: `${BASE_PATH}/images/warif_dashboard.jpg`, alt: 'Warif AI Digital Twin Dashboard System' },
   ],
   demoUrl: 'https://drive.google.com/drive/folders/1o4LyoaL2cis8r5yXtVh_Lwf_bjaNmeIg?usp=drive_link',
   githubUrl: 'https://github.com/yaraalsiamy1',
@@ -468,7 +470,7 @@ export const recommendations = [
       'She successfully completed her graduation project under my supervision. In her graduation project, she proven to be a reliable person who is able to successfully develop plans and implement them. It is without hesitation that I give high recommendation to Yara.',
     summaryAr:
       'أكملت يارا مشروع تخرجها بنجاح تحت إشرافي. وفي مشروع تخرجها، أثبتت أنها شخصية موثوقة قادرة على تطوير الخطط وتنفيذها بنجاح. وبدون أي تردد أقدم أعلى توصية ليارا.',
-    pdfUrl: '/documents/Recommendation_Dr_Hind_Alsharif.pdf',
+    pdfUrl: `${BASE_PATH}/documents/Recommendation_Dr_Hind_Alsharif.pdf`,
     badge: 'Graduation Project Supervisor',
     badgeAr: 'مشرفة مشروع التخرج',
   },
@@ -483,7 +485,7 @@ export const recommendations = [
       'During her academic studies, Yara consistently demonstrated dedication, responsibility, and a strong commitment to learning. She showed excellent analytical and problem-solving skills, actively participated in coursework and projects, and maintained a positive attitude toward academic challenges.',
     summaryAr:
       'خلال دراستها الأكاديمية، أظهرت يارا باستمرار التفاني والمسؤولية والالتزام القوي بالتعلم. وأبدت مهارات ممتازة في التحليل وحل المشكلات، وشهدت مشاركة فاعلة في المشاريع المقررات الدراسية.',
-    pdfUrl: '/documents/Recommendation_Dr_Eiman_Alharby.pdf',
+    pdfUrl: `${BASE_PATH}/documents/Recommendation_Dr_Eiman_Alharby.pdf`,
     badge: 'Academic Faculty',
     badgeAr: 'عضو الهيئة التدريسية',
   },
@@ -498,7 +500,7 @@ export const recommendations = [
       'I taught Yara in the Introduction to Cybersecurity and Optimization and Constraint Programming courses. She demonstrated strong academic performance, earning an A+ grade in both courses, which reflects her hard work, dedication, and ability to meet high academic standards.',
     summaryAr:
       'درّست يارا في مقرري الأمن السيبراني وبرمجة التحسين. أظهرت أداءً أكاديمياً قوياً، وحصلت على درجة +A في كلا المقررين مما يعكس عملها الجاد وتفانيها وقدرتها على تحقيق أعلى المعايير.',
-    pdfUrl: '/documents/Recommendation_Dr_Dareen_Fadolalkarim.pdf',
+    pdfUrl: `${BASE_PATH}/documents/Recommendation_Dr_Dareen_Fadolalkarim.pdf`,
     badge: 'A+ Course Instructor',
     badgeAr: 'أستاذة المواد (+A)',
   },
@@ -514,7 +516,7 @@ export const recommendations = [
     summaryAr:
       'طوال الفصل الدراسي في مساق الرؤية الحاسوبية، أظهرت يارا تفوقاً أكاديمياً وقدرة تقنية استثنائية وشغفاً علمياً، وحصلت على إحدى أعلى الدرجات بالدفعة. وبالإضافة لأدائها، تميزت يارا كقائدة طبيعية وعضو فريق متعاون جداً.',
 
-    pdfUrl: '/documents/Recommendation_Dr_Seereen_Noorwali.pdf',
+    pdfUrl: `${BASE_PATH}/documents/Recommendation_Dr_Seereen_Noorwali.pdf`,
     badge: 'Computer Vision Faculty',
     badgeAr: 'أستاذة الرؤية الحاسوبية',
   },
@@ -529,7 +531,7 @@ export const recommendations = [
       'Across several undergraduate courses including Natural Language Processing, Operating Systems Foundations, and Information Theory, she demonstrated strong academic ability, consistency, and a clear capacity to understand both theoretical and technical concepts. Yara was a committed and responsible student who approached challenging tasks in a structured manner.',
     summaryAr:
       'خلال عدة مقررات دراسية شملت معالجة اللغات الطبيعية، وأسس نظم التشغيل، ونظرية المعلومات، أظهرت يارا قدرة أكاديمية متميزة واستيعاباً عميقاً للمفاهيم النظرية والتقنية. وكانت طالبة ملتزمة ومسؤولة تتعامل مع المهام الصعبة بأسلوب منظم وفعال.',
-    pdfUrl: '/documents/Recommendation_Dr_Hana_Alghamdi.pdf',
+    pdfUrl: `${BASE_PATH}/documents/Recommendation_Dr_Hana_Alghamdi.pdf`,
     badge: 'NLP & Systems Faculty',
     badgeAr: 'أستاذة معالجة اللغات ونظم التشغيل',
   },
